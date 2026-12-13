@@ -3,3 +3,7 @@ __pycache__/
 local/
 .venv*/
 .env
+.env.*
+*.key
+SandhiTrack-Vercel.zip
+SandhiTrack-Vercel/public/

@@ -20,6 +20,14 @@ The casebook can launch from a phone home screen. The laptop serves the casebook
 
 On the first visit, choose **Create an account** and set a display name, username and password. Returning practitioners can sign in directly. Accounts share the same fictional-case workspace on this device. Signed decisions use the authenticated name and username. Sessions expire after eight hours or on sign-out.
 
+### Vercel demo
+
+The hosted site uses the same sign-in, registration and casebook files as the local server. **Anyone with the URL can register and access the shared fictional cases.** Use synthetic data only. The database, model and API run on the laptop.
+
+Run `python SandhiTrack-Connector.py` with Cloudflare's `cloudflared` installed or placed in `local/`. Keep it running. Set the Production environment variables `SANDHI_BACKEND_URL` to the printed HTTPS tunnel URL and `SANDHI_BRIDGE_KEY` to the private value in `local/vercel-bridge.key`. A new quick tunnel gets a new URL. Update the URL in Vercel and redeploy whenever it changes.
+
+Edit the client in `web/`. Run `python scripts/package_vercel.py` to regenerate the upload folder and ZIP. The Vercel project watches the main branch of `Atom256-Ct/SandhiTrack-Project`. To refresh that checkout from the main SandhiTrack folder, clone it once into `local/vercel-release`, then run `python scripts/package_vercel.py --release`. Review and push the deployment changes there. The script copies only the public assets, server-side bridge and deployment configuration.
+
 ### A five-minute demonstration
 
 1. Open **Visit notes**, select a fictional case and choose **Use sample note**.
