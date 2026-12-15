@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "SandhiTrack-Vercel"
 ASSETS = (
     "app-192.png", "app-512.png", "app.js", "app.webmanifest", "botanical.webp",
-    "index.html", "install.js", "mark.svg", "signin.html", "signin.js",
+    "features.js", "language.js", "checkin.html", "checkin.js", "index.html", "install.js", "mark.svg", "signin.html", "signin.js",
     "styles.css", "sw.js", "touch-icon.png",
 )
 

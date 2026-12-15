@@ -41,6 +41,15 @@ def main():
     port = args.existing_tunnel_port
     if port is not None and not 1 <= port <= 65535:
         parser.error("Invalid tunnel port.")
+    if not os.environ.get("FIELD_ENCRYPTION_KEY"):
+        path = ROOT/"local"/"field.key"
+        path.parent.mkdir(exist_ok=True)
+        if not path.exists():
+            with path.open("x",encoding="ascii") as f:
+                f.write(secrets.token_hex(32))
+        os.environ["FIELD_ENCRYPTION_KEY"] = path.read_text(encoding="ascii").strip()
+    import privacy
+    privacy.load(privacy.store({"test":True}))
     ledger.initialize()
     key_file = ROOT / "local" / "vercel-bridge.key"
     if not key_file.exists():

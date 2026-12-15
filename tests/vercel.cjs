@@ -33,7 +33,14 @@ async function request(url, body, expected, origin = "https://site.test") {
   assert.match(cookie, /^__Host-sandhi_session=[\w-]{43}$/);
   assert.equal((await request("/api/session", null, 200)).username, account.username);
   await request("/api/cases/ST-001/timeline", null, 200);
+  const path="/api/cases/ST-001/";
+  const {token}=await request(path+"invite",{},201);
+  const checkin={token,adherence:"Full",pain:4};
+  await request(path+"safety",{plan:"Review diary."},201);
+  await request(path+"export",{},400);
   await request("/api/signout", {}, 200);
+  await request("/api/patient-checkin",checkin,201);
+  await request("/api/patient-checkin",checkin,400);
   await request("/api/session", null, 401);
   await request("/api/register", account, 400);
   await request("/api/signin", account, 200);
