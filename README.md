@@ -131,6 +131,12 @@ The optional browser smoke test uses Node 18+, Playwright and Chromium. With Pla
 | `POST /api/cases/{id}/followup` | Append linked delivery, outcome and optional adverse-event records atomically |
 | `GET /api/cases/{id}/timeline` | Read retained signed events in visit-date order |
 
+## Fictional sign-off demonstration
+
+Open a fictional case, select **Sandhigata Vata demo** and choose **Prepare draft**. Check the extracted fields against the note. Review the flags and tick both acknowledgements before selecting **Sign decision**. A hold still prevents signing, even with both boxes checked. The **Safety block demo** illustrates this separate outcome.
+
+Use **Follow-up** to record the pain score, daily function and WOMAC total. Check the linked outcome in **History**. Create a single-use check-in link on **Follow-up**. To demonstrate score exports, open **Case permissions**, enable simulated **Research export** and save the permissions. Use only fictional information. Signing records a demo review and confers no clinical approval.
+
 ## Scope and licensing
 
 Use fictional records only. Sign-off is linked to a local account. Self-registration does not verify professional credentials. The app is for documenting a clinician-established condition and inspecting classical language. No patient-specific advice is generated. Attribution of treatment effects, clinical validation, professional credentialing, legal compliance and real research exports are outside the prototype. The report sets out the pilot requirements.
